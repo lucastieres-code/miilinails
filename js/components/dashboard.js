@@ -28,7 +28,7 @@ export function renderDashboard(container) {
     container.innerHTML = `
         <div class="dashboard-header animated fadeIn">
             <div>
-                <h1 class="page-title">${greeting}, Milinails ✨</h1>
+                <h1 class="page-title">${greeting}, Miilinails ✨</h1>
                 <p class="subtitle">Aperçu général de l'activité du salon</p>
             </div>
             <div class="header-date">

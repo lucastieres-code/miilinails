@@ -137,7 +137,7 @@ class Store {
      */
     load() {
         try {
-            const localData = localStorage.getItem('milinails_crm_data');
+            const localData = localStorage.getItem('miilinails_crm_data') || localStorage.getItem('milinails_crm_data');
             if (localData) {
                 this.data = JSON.parse(localData);
                 // Ensure all keys exist
@@ -174,7 +174,7 @@ class Store {
      */
     save() {
         try {
-            localStorage.setItem('milinails_crm_data', JSON.stringify(this.data));
+            localStorage.setItem('miilinails_crm_data', JSON.stringify(this.data));
         } catch (e) {
             console.error('Failed to write to localStorage', e);
         }

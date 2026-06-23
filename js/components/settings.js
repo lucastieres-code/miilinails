@@ -207,7 +207,7 @@ export function renderSettings(container) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `milinails_crm_sauvegarde_${getTodayDateString()}.json`;
+        a.download = `miilinails_crm_sauvegarde_${getTodayDateString()}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);

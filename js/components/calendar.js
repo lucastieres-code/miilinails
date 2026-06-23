@@ -187,7 +187,7 @@ export function renderCalendar(container) {
     container.innerHTML = `
         <div class="calendar-header-bar animated fadeIn">
             <div>
-                <h1 class="page-title">📅 Agenda Milinails</h1>
+                <h1 class="page-title">📅 Agenda Miilinails</h1>
                 <p class="subtitle" id="current-week-label">Chargement de la semaine...</p>
             </div>
             

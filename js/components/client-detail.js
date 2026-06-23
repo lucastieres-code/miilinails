@@ -97,7 +97,7 @@ export function renderClientDetail(container, clientId) {
                     <div class="card-body loyalty-card-section">
                         <div class="loyalty-card-wrapper">
                             <div class="physical-loyalty-card">
-                                <div class="card-brand-logo">Milinails</div>
+                                <div class="card-brand-logo">Miilinails</div>
                                 <div class="card-subtitle">CARTE DE FIDÉLITÉ</div>
                                 
                                 <div class="stamps-container-grid max-stamps-${maxStamps}">
