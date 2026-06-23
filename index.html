@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Milinails - CRM & Fidélité Salon de Manucure</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon Mock (using emoji) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💅</text></svg>">
+</head>
+<body>
+
+    <div class="app-layout">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar glass">
+            <div class="sidebar-brand">
+                <span class="brand-logo">💅</span>
+                <span class="brand-name">Milinails</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-link active" id="nav-dashboard">
+                    <span class="nav-icon">📊</span> <span class="nav-text">Tableau de bord</span>
+                </a>
+                <a href="#clients" class="nav-link" id="nav-clients">
+                    <span class="nav-icon">👤</span> <span class="nav-text">Clientes</span>
+                </a>
+                <a href="#calendar" class="nav-link" id="nav-calendar">
+                    <span class="nav-icon">📅</span> <span class="nav-text">Agenda</span>
+                </a>
+                <a href="#settings" class="nav-link" id="nav-settings">
+                    <span class="nav-icon">⚙️</span> <span class="nav-text">Paramètres</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>&copy; 2026 Milinails</p>
+                <p class="app-ver">v1.0.0 (Local)</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-wrapper">
+            <div id="main-content" class="content-container">
+                <!-- Dynamically populated by JS component routers -->
+                <div class="page-loader">
+                    <div class="spinner"></div>
+                    <p>Chargement de Milinails...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM BAR NAVIGATION -->
+    <nav class="mobile-nav glass">
+        <a href="#dashboard" class="mobile-nav-link active">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text-mobile">Bord</span>
+        </a>
+        <a href="#clients" class="mobile-nav-link">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text-mobile">Clients</span>
+        </a>
+        <a href="#calendar" class="mobile-nav-link">
+            <span class="nav-icon">📅</span>
+            <span class="nav-text-mobile">Agenda</span>
+        </a>
+        <a href="#settings" class="mobile-nav-link">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-text-mobile">Réglages</span>
+        </a>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- NATIVE HTML5 DIALOG MODALS -->
+    <!-- ========================================== -->
+
+    <!-- 1. ADD CLIENT DIALOG -->
+    <dialog id="add-client-dialog" class="modal-dialog glass">
+        <div class="dialog-header">
+            <h3>👤 Nouvelle Fiche Cliente</h3>
+            <button class="btn-close-dialog" aria-label="Fermer la boîte de dialogue">✕</button>
+        </div>
+        <form id="add-client-form" class="dialog-body">
+            <div class="form-group mb-3">
+                <label for="client-name" class="form-label">Nom et Prénom *</label>
+                <input type="text" id="client-name" class="form-control" required placeholder="Sophie Martin">
+            </div>
+            <div class="form-group mb-3">
+                <label for="client-phone" class="form-label">Téléphone</label>
+                <input type="tel" id="client-phone" class="form-control" placeholder="06 12 34 56 78">
+            </div>
+            <div class="form-group mb-3">
+                <label for="client-email" class="form-label">Email</label>
+                <input type="email" id="client-email" class="form-control" placeholder="sophie@example.com">
+            </div>
+            <div class="form-group mb-4">
+                <label for="client-notes" class="form-label">Préférences / Notes (formes, couleurs, cuticules...)</label>
+                <textarea id="client-notes" class="form-control" rows="3" placeholder="Forme amande de préférence, cuticules fines, couleur préférée : rouge classique."></textarea>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-outline btn-close-dialog">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer la fiche</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- 2. EDIT CLIENT DIALOG -->
+    <dialog id="edit-client-dialog" class="modal-dialog glass">
+        <div class="dialog-header">
+            <h3>✏️ Modifier les Coordonnées</h3>
+            <button class="btn-close-dialog" aria-label="Fermer la boîte de dialogue">✕</button>
+        </div>
+        <form id="edit-client-form" class="dialog-body">
+            <input type="hidden" id="edit-client-id">
+            <div class="form-group mb-3">
+                <label for="edit-client-name" class="form-label">Nom et Prénom *</label>
+                <input type="text" id="edit-client-name" class="form-control" required>
+            </div>
+            <div class="form-group mb-3">
+                <label for="edit-client-phone" class="form-label">Téléphone</label>
+                <input type="tel" id="edit-client-phone" class="form-control">
+            </div>
+            <div class="form-group mb-4">
+                <label for="edit-client-email" class="form-label">Email</label>
+                <input type="email" id="edit-client-email" class="form-control">
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-outline btn-close-dialog">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- 3. ADD VISIT (LOG PASSAGE) DIALOG -->
+    <dialog id="add-visit-dialog" class="modal-dialog glass">
+        <div class="dialog-header">
+            <h3>💅 Enregistrer un Passage (Visite)</h3>
+            <button class="btn-close-dialog" aria-label="Fermer la boîte de dialogue">✕</button>
+        </div>
+        <form id="add-visit-form" class="dialog-body">
+            <div class="form-group mb-3">
+                <label for="visit-client-id" class="form-label">Sélectionner la cliente *</label>
+                <select id="visit-client-id" class="form-control" required>
+                    <!-- Dynamically populated -->
+                </select>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label for="visit-date" class="form-label">Date du passage *</label>
+                <input type="date" id="visit-date" class="form-control" required>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label font-medium mb-1">Prestations effectuées *</label>
+                <div class="services-checklist" id="visit-services-checklist">
+                    <!-- Dynamically populated checklist -->
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="visit-price" class="form-label">Montant payé (€) *</label>
+                <input type="number" id="visit-price" class="form-control" min="0" step="0.1" required placeholder="0.00">
+                <span id="visit-reward-notice" class="badge badge-success mt-1" style="display:none; font-size: 11px;"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="visit-notes" class="form-label">Notes de la prestation (vernis utilisé, motifs, etc.)</label>
+                <textarea id="visit-notes" class="form-control" rows="2" placeholder="Ex: Vernis semi-perm rose laiteux OPI, déco de perle."></textarea>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-outline btn-close-dialog">Annuler</button>
+                <button type="submit" class="btn btn-primary">Valider le passage</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- 4. ADD APPOINTMENT DIALOG -->
+    <dialog id="add-appointment-dialog" class="modal-dialog glass">
+        <div class="dialog-header">
+            <h3>📅 Planifier un Rendez-vous</h3>
+            <button class="btn-close-dialog" aria-label="Fermer la boîte de dialogue">✕</button>
+        </div>
+        <form id="add-appointment-form" class="dialog-body">
+            <div class="form-group mb-3">
+                <label for="app-client-id" class="form-label">Associer une cliente existante</label>
+                <select id="app-client-id" class="form-control">
+                    <!-- Dynamically populated -->
+                </select>
+            </div>
+
+            <div class="form-group mb-3" id="app-guest-name-wrapper">
+                <label for="app-guest-name" class="form-label">Nom de la cliente * (Saisie manuelle)</label>
+                <input type="text" id="app-guest-name" class="form-control" placeholder="Entrer nom complet">
+            </div>
+
+            <div class="form-row-grid mb-3">
+                <div class="form-group">
+                    <label for="app-date" class="form-label">Date *</label>
+                    <input type="date" id="app-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="app-time" class="form-label">Heure *</label>
+                    <input type="time" id="app-time" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label font-medium mb-1">Prestations prévues *</label>
+                <div class="services-checklist" id="app-services-checklist">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="app-notes" class="form-label">Notes complémentaires</label>
+                <textarea id="app-notes" class="form-control" rows="2" placeholder="Veut essayer le babyboomer, cuticules délicates."></textarea>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-outline btn-close-dialog">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer le RDV</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Application Controller Main Module -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

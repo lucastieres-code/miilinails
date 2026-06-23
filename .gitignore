@@ -1,0 +1,6 @@
+.DS_Store
+*.json
+!js/store.js
+node_modules/
+.vercel
+/ui-ux-pro-max-skill
