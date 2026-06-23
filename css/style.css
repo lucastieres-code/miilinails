@@ -1803,7 +1803,8 @@ body {
     bottom: 0;
     left: 0;
     right: 0;
-    height: 64px;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     background: #FFFFFF;
     border-top: 1px solid var(--color-border);
     justify-content: space-around;
@@ -1838,9 +1839,6 @@ body {
 
 .mobile-nav-link .nav-icon {
     transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.mobile-nav-link .nav-icon {
     font-size: 20px;
 }
 
@@ -1851,7 +1849,7 @@ body {
     
     .main-wrapper {
         margin-left: 0;
-        padding: 24px 16px 84px 16px; /* spacing for mobile navigation */
+        padding: 24px 16px calc(84px + env(safe-area-inset-bottom, 0px)) 16px; /* spacing for mobile navigation and safe area */
         background-color: #FCFBF9;
     }
     
@@ -1861,6 +1859,50 @@ body {
     
     .page-title {
         font-size: 30px;
+    }
+
+    /* Prevent auto-zoom on iOS by forcing min 16px inputs */
+    .form-control, #client-search, .filter-select-group select {
+        font-size: 16px !important;
+    }
+
+    /* Better touch targets for buttons on mobile */
+    .btn {
+        min-height: 48px;
+    }
+
+    /* 2x2 stats layout on mobile for better compactness */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+    .stat-card {
+        padding: 16px !important;
+        gap: 12px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        border-radius: var(--radius-sm) !important;
+    }
+    .stat-icon-wrapper {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 20px !important;
+    }
+    .stat-value {
+        font-size: 22px !important;
+    }
+    .stat-label {
+        font-size: 11px !important;
+    }
+}
+
+@media (max-width: 375px) {
+    .physical-loyalty-card {
+        padding: 16px !important;
+        min-height: auto !important;
+    }
+    .stamps-container-grid {
+        gap: 8px !important;
     }
 }
 
